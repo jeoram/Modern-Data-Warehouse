@@ -5,3 +5,6 @@ sources:
     schema: raw
     tables:
       - name: stackoverflow_survey
+      - name: customers
+      - name: orders
+      - name: products

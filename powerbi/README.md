@@ -8,6 +8,7 @@ Use the following connection string in Power BI Desktop:
 - Password: postgres
 
 Suggested dashboard:
-- Sales by region
-- Revenue trend
-- Top products
+- Survey respondents by country
+- Developers vs non-developers by country
+- Remote-friendly and full-time work mix
+- Sales by region and revenue
