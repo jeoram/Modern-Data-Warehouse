@@ -1,0 +1,13 @@
+modern_data_warehouse:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: postgres
+      user: postgres
+      password: postgres
+      port: 5432
+      dbname: warehouse
+      schema: analytics
+      threads: 1
+      keepalives_idle: 0
