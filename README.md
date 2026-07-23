@@ -1,6 +1,6 @@
 # Modern Data Warehouse
 
-This repository demonstrates a modern data pipeline that ingests, transforms, and orchestrates data using industry-standard tools. Currently, it supports loading the Stack Overflow 2024 Developer Survey dataset into PostgreSQL, transforming it with dbt, and orchestrating the workflow with Airflow.
+Conception d’un pipeline ETL/ELT traitant 65 000+ lignes et 80+ variables avec Python, PostgreSQL, dbt et Airflow. Automatisation de l’ingestion, du nettoyage et de la transformation des données via des workflows orchestrés. Création de modèles analytiques et dashboards Power BI pour exploiter les données et faciliter la prise de décision.
 
 ## Architecture
 
