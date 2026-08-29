@@ -103,6 +103,32 @@ services:
     entrypoint: ["/bin/bash", "/opt/airflow/scripts/airflow_entrypoint.sh"]
     command: ["scheduler"]
 
+  airflow-dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile.airflow
+    container_name: modern-airflow-dashboard
+    depends_on:
+      postgres:
+        condition: service_healthy
+      airflow-init:
+        condition: service_completed_successfully
+    environment:
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://postgres:postgres@postgres:5432/airflow
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: warehouse
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      DASHBOARD_PORT: 8500
+    volumes:
+      - ./scripts:/opt/airflow/scripts
+    ports:
+      - "8500:8500"
+    command: ["python", "/opt/airflow/scripts/dashboard_server.py"]
+
 volumes:
   postgres_data:
   airflow_home:
+
